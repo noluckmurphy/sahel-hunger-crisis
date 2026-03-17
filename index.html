@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sahel Crisis — 52.8 Million Hungry</title>
+<meta name="description" content="52.8 million people in West Africa face acute food insecurity. Learn how evidence-based solutions can help — and what you can do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   CSS RESET & VARIABLES
+   ======================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Sahel Earth Palette */
+  --obsidian: #0a0a0f;
+  --midnight: #12121e;
+  --deep-night: #1a1a2e;
+  --slate: #2a2a3e;
+  --muted: #6b6b8a;
+  --light: #c8c8d8;
+  --cream: #f0ebe3;
+  --white: #fafaf8;
+
+  /* Warm Accents */
+  --amber: #d4a843;
+  --gold: #e8b849;
+  --terracotta: #c45a3c;
+  --burnt-sienna: #a0422e;
+  --rust: #8b3a2a;
+  --sand: #d4c4a0;
+
+  /* Typography */
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+
+  /* Spacing */
+  --section-pad: clamp(4rem, 10vh, 8rem);
+  --content-max: 1200px;
+  --content-narrow: 800px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--obsidian);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  position: relative;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+::selection {
+  background: var(--terracotta);
+  color: var(--white);
+}
+
+/* ========================================
+   KENTE PATTERN SVG BACKGROUNDS
+   ======================================== */
+.kente-border {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--terracotta) 0px, var(--terracotta) 12px,
+    var(--gold) 12px, var(--gold) 24px,
+    var(--amber) 24px, var(--amber) 36px,
+    var(--burnt-sienna) 36px, var(--burnt-sienna) 48px,
+    var(--sand) 48px, var(--sand) 60px
+  );
+}
+
+.kente-pattern {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 0;
+}
+
+/* ========================================
+   SCROLL ANIMATIONS
+   ======================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+
+/* ========================================
+   FLOATING CTA
+   ======================================== */
+.floating-cta {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.floating-cta.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.floating-cta a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.8rem;
+  background: var(--terracotta);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 60px;
+  box-shadow: 0 8px 32px rgba(196, 90, 60, 0.4), 0 2px 8px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.floating-cta a:hover {
+  background: var(--burnt-sienna);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(196, 90, 60, 0.5), 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.floating-cta svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 80%, rgba(196, 90, 60, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(212, 168, 67, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 30%, rgba(160, 66, 46, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, var(--obsidian) 0%, #0d0d18 40%, #151520 70%, var(--midnight) 100%);
+  z-index: 0;
+}
+
+/* Animated grain texture */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4rem, 14vw, 12rem);
+  line-height: 0.9;
+  color: var(--cream);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1.2s 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-number span {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--terracotta) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-unit {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--sand);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--light);
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  opacity: 0;
+  animation: fadeUp 1s 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp 1s 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-scroll-indicator span {
+  display: block;
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(180deg, var(--amber) 0%, transparent 100%);
+  margin: 0 auto;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+.hero-scroll-indicator p {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.8rem;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+}
+
+/* Geometric kente decoration in hero */
+.hero-kente {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.06;
+}
+
+.hero-kente-left {
+  left: -2%;
+  top: 15%;
+  width: 300px;
+  height: 500px;
+}
+
+.hero-kente-right {
+  right: -2%;
+  bottom: 10%;
+  width: 250px;
+  height: 400px;
+}
+
+/* ========================================
+   SECTION BASE
+   ======================================== */
+section {
+  position: relative;
+  padding: var(--section-pad) 2rem;
+}
+
+.section-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.section-narrow {
+  max-width: var(--content-narrow);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 1.5rem;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.section-body {
+  font-size: 1.1rem;
+  color: var(--light);
+  max-width: 650px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   CRISIS SECTION — BIG NUMBERS
+   ======================================== */
+.crisis {
+  background: linear-gradient(180deg, var(--midnight) 0%, var(--obsidian) 50%, var(--midnight) 100%);
+}
+
+.crisis-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  margin-top: 3rem;
+  background: rgba(212, 168, 67, 0.08);
+  border: 1px solid rgba(212, 168, 67, 0.08);
+}
+
+.crisis-stat {
+  background: var(--obsidian);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.crisis-stat::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--terracotta), var(--gold));
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crisis-stat.visible::after {
+  width: 100%;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--terracotta) 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--light);
+  line-height: 1.5;
+  max-width: 400px;
+}
+
+.stat-source {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 768px) {
+  .crisis-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .crisis-stat-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .crisis-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .crisis-stat-wide {
+    grid-column: span 2;
+  }
+}
+
+/* ========================================
+   GLOBAL PROBLEM SECTION
+   ======================================== */
+.global-problem {
+  background: var(--deep-night);
+  position: relative;
+  overflow: hidden;
+}
+
+.global-problem::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 90, 60, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.impact-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .impact-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.impact-card {
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 168, 67, 0.1);
+  border-radius: 2px;
+  position: relative;
+  transition: border-color 0.4s ease, background 0.4s ease;
+}
+
+.impact-card:hover {
+  border-color: rgba(212, 168, 67, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.impact-card-icon {
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.impact-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+}
+
+.impact-card p {
+  font-size: 0.95rem;
+  color: var(--light);
+  line-height: 1.7;
+}
+
+.highlight-number {
+  color: var(--gold);
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+/* Pull quote */
+.pull-quote {
+  margin: 4rem 0;
+  padding: 3rem 0;
+  border-top: 1px solid rgba(212, 168, 67, 0.15);
+  border-bottom: 1px solid rgba(212, 168, 67, 0.15);
+  text-align: center;
+}
+
+.pull-quote blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--sand);
+  line-height: 1.5;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.pull-quote blockquote strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ========================================
+   SOLUTIONS SECTION
+   ======================================== */
+.solutions {
+  background: linear-gradient(180deg, var(--obsidian) 0%, var(--midnight) 100%);
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 640px) {
+  .solutions-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .solutions-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .solution-card-featured {
+    grid-column: span 2;
+  }
+}
+
+.solution-card {
+  background: linear-gradient(145deg, rgba(26, 26, 46, 0.8) 0%, rgba(10, 10, 15, 0.9) 100%);
+  border: 1px solid rgba(212, 168, 67, 0.08);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solution-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--terracotta), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solution-card:hover::before {
+  transform: scaleX(1);
+}
+
+.solution-card:hover {
+  border-color: rgba(212, 168, 67, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+.solution-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+  background: rgba(212, 168, 67, 0.1);
+  border: 1px solid rgba(212, 168, 67, 0.15);
+}
+
+.solution-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.6rem;
+}
+
+.solution-stat {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.solution-card p {
+  font-size: 0.9rem;
+  color: var(--light);
+  line-height: 1.7;
+}
+
+.solution-evidence {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+/* ========================================
+   COST OF INACTION SECTION
+   ======================================== */
+.inaction {
+  background: var(--obsidian);
+  position: relative;
+  overflow: hidden;
+}
+
+.inaction::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(196, 90, 60, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.inaction-timeline {
+  margin-top: 3rem;
+  position: relative;
+  padding-left: 3rem;
+}
+
+.inaction-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--terracotta) 0%, var(--gold) 50%, var(--muted) 100%);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -3rem;
+  top: 0.5rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  transform: translateX(-4px);
+  box-shadow: 0 0 12px rgba(196, 90, 60, 0.4);
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--terracotta);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.timeline-item h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+  line-height: 1.3;
+}
+
+.timeline-item p {
+  font-size: 1rem;
+  color: var(--light);
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* ========================================
+   CTA SECTION
+   ======================================== */
+.cta-section {
+  background: linear-gradient(180deg, var(--midnight) 0%, var(--deep-night) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 60%, rgba(212, 168, 67, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 70% 40%, rgba(196, 90, 60, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cta-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.cta-heading em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--terracotta) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cta-sub {
+  text-align: center;
+  font-size: 1.15rem;
+  color: var(--light);
+  max-width: 600px;
+  margin: 0 auto 4rem;
+  line-height: 1.8;
+}
+
+.cta-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .cta-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cta-block {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 168, 67, 0.1);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  transition: border-color 0.4s ease;
+}
+
+.cta-block:hover {
+  border-color: rgba(212, 168, 67, 0.25);
+}
+
+.cta-block-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.cta-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+
+.cta-block p {
+  font-size: 0.95rem;
+  color: var(--light);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.cta-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.cta-link-primary {
+  background: var(--terracotta);
+  color: var(--white);
+}
+
+.cta-link-primary:hover {
+  background: var(--burnt-sienna);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(196, 90, 60, 0.3);
+}
+
+.cta-link-secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(212, 168, 67, 0.3);
+}
+
+.cta-link-secondary:hover {
+  background: rgba(212, 168, 67, 0.08);
+  color: var(--gold);
+  border-color: rgba(212, 168, 67, 0.5);
+  transform: translateY(-2px);
+}
+
+.cta-link svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   SOURCES / FOOTER
+   ======================================== */
+.site-footer {
+  background: var(--obsidian);
+  padding: 4rem 2rem;
+  border-top: 1px solid rgba(212, 168, 67, 0.08);
+}
+
+.footer-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.footer-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.sources-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .sources-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sources-list li a {
+  font-size: 0.82rem;
+  color: var(--muted);
+  transition: color 0.3s ease;
+  line-height: 1.6;
+}
+
+.sources-list li a:hover {
+  color: var(--amber);
+}
+
+.footer-note {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ========================================
+   RESPONSIVE REFINEMENTS
+   ======================================== */
+@media (max-width: 640px) {
+  .hero-number {
+    font-size: clamp(3.5rem, 16vw, 6rem);
+  }
+
+  .crisis-stat {
+    padding: 2rem 1.5rem;
+  }
+
+  .stat-number {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .solution-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .cta-block {
+    padding: 2rem 1.5rem;
+  }
+
+  .inaction-timeline {
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    left: -2rem;
+  }
+
+  .floating-cta {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .floating-cta a {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 6rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--deep-night);
+  color: var(--gold);
+  border: 1px solid rgba(212, 168, 67, 0.3);
+  padding: 1rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 2000;
+  pointer-events: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Floating CTA -->
+<div class="floating-cta" id="floatingCta">
+  <a href="#act-now">
+    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    Take Action
+  </a>
+</div>
+
+<!-- Kente Border -->
+<div class="kente-border"></div>
+
+<!-- ================================
+     HERO
+     ================================ -->
+<section class="hero">
+  <!-- Kente geometric decorations -->
+  <svg class="hero-kente hero-kente-left" viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="0" width="40" height="500" fill="url(#kente1)" />
+    <rect x="80" y="0" width="25" height="500" fill="url(#kente2)" />
+    <rect x="130" y="0" width="55" height="500" fill="url(#kente3)" />
+    <rect x="210" y="0" width="35" height="500" fill="url(#kente1)" />
+    <pattern id="kente1" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="20" fill="#d4a843"/>
+      <rect y="20" width="40" height="20" fill="#c45a3c"/>
+    </pattern>
+    <pattern id="kente2" x="0" y="0" width="25" height="30" patternUnits="userSpaceOnUse">
+      <rect width="25" height="10" fill="#e8b849"/>
+      <rect y="10" width="25" height="10" fill="#1a1a2e"/>
+      <rect y="20" width="25" height="10" fill="#a0422e"/>
+    </pattern>
+    <pattern id="kente3" x="0" y="0" width="55" height="55" patternUnits="userSpaceOnUse">
+      <rect width="55" height="55" fill="#1a1a2e"/>
+      <rect x="5" y="5" width="20" height="20" fill="#d4a843"/>
+      <rect x="30" y="30" width="20" height="20" fill="#c45a3c"/>
+    </pattern>
+  </svg>
+
+  <svg class="hero-kente hero-kente-right" viewBox="0 0 250 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="0" width="30" height="400" fill="url(#kente2)" />
+    <rect x="60" y="0" width="50" height="400" fill="url(#kente3)" />
+    <rect x="130" y="0" width="40" height="400" fill="url(#kente1)" />
+    <rect x="190" y="0" width="25" height="400" fill="url(#kente2)" />
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">West Africa &amp; The Sahel &mdash; 2026</p>
+    <div class="hero-number"><span>52.8</span></div>
+    <p class="hero-unit">million people face acute hunger</p>
+    <h1 class="hero-headline">
+      Between June and August 2026, the Sahel lean season will push
+      <em>more people into crisis-level food insecurity</em> than at any point in recorded history.
+    </h1>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span></span>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- ================================
+     THE CRISIS — BIG NUMBERS
+     ================================ -->
+<div class="kente-border"></div>
+
+<section class="crisis" id="crisis">
+  <div class="section-inner">
+    <p class="section-label reveal">The Scale of the Crisis</p>
+    <h2 class="section-heading reveal stagger-1">
+      These are not projections.<br>
+      <em>This is happening now.</em>
+    </h2>
+
+    <div class="crisis-grid">
+      <div class="crisis-stat crisis-stat-wide reveal stagger-2">
+        <div class="stat-number" data-count="673" data-suffix="M">0</div>
+        <p class="stat-label">people went hungry globally in 2024 — more than double the figure recorded in 2019</p>
+        <p class="stat-source">Source: WHO / FAO State of Food Security Report 2025</p>
+      </div>
+
+      <div class="crisis-stat reveal stagger-3">
+        <div class="stat-number" data-count="30" data-suffix="–50%">0</div>
+        <p class="stat-label">of Africa's agricultural produce is lost after harvest — $4 billion per year destroyed before it reaches a plate</p>
+        <p class="stat-source">Source: UNEP / Shell Foundation 2025</p>
+      </div>
+
+      <div class="crisis-stat reveal stagger-4">
+        <div class="stat-number" data-count="69" data-suffix="%">0</div>
+        <p class="stat-label">of acute food insecurity occurs in countries torn apart by conflict</p>
+        <p class="stat-source">Source: WFP Global Outlook 2025</p>
+      </div>
+
+      <div class="crisis-stat reveal stagger-2">
+        <div class="stat-number" data-count="8" data-suffix="%">0</div>
+        <p class="stat-label">of required funding for the Sahel had been received by early 2025 — leaving millions without a safety net as the lean season approaches</p>
+        <p class="stat-source">Source: WFP Sahel Emergency Report</p>
+      </div>
+
+      <div class="crisis-stat crisis-stat-wide reveal stagger-3">
+        <div class="stat-number" data-count="2" data-suffix="">0</div>
+        <p class="stat-label">simultaneous famines — in Gaza and Sudan — marking the first time this century that famine has struck two countries at once</p>
+        <p class="stat-source">Source: Global Report on Food Crises 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================
+     WHY THIS IS A GLOBAL PROBLEM
+     ================================ -->
+<section class="global-problem" id="global">
+  <div class="section-inner">
+    <p class="section-label reveal">Why This Is Everyone's Problem</p>
+    <h2 class="section-heading reveal stagger-1">
+      Hunger doesn't stay <em>local.</em>
+    </h2>
+    <p class="section-body reveal stagger-2">
+      Food insecurity is a destabilizing force that crosses borders. It fuels conflict,
+      drives displacement and mass migration, collapses local economies, and creates
+      cascading crises that demand ever-larger humanitarian responses. Preventing hunger
+      is not charity — it is strategic investment in global stability.
+    </p>
+
+    <div class="impact-cards">
+      <div class="impact-card reveal stagger-1">
+        <span class="impact-card-icon" role="img" aria-label="conflict">&#9876;</span>
+        <h3>Conflict Multiplier</h3>
+        <p>Hunger and conflict form a vicious cycle. Food insecurity triggers social unrest, which disrupts agriculture, which deepens hunger. <span class="highlight-number">69%</span> of the world's acutely food-insecure people live in conflict zones.</p>
+      </div>
+
+      <div class="impact-card reveal stagger-2">
+        <span class="impact-card-icon" role="img" aria-label="migration">&#10132;</span>
+        <h3>Mass Displacement</h3>
+        <p>When harvests fail and markets collapse, people move. The Sahel alone has seen millions displaced by the intersection of drought, conflict, and food scarcity — straining neighboring regions and international systems.</p>
+      </div>
+
+      <div class="impact-card reveal stagger-3">
+        <span class="impact-card-icon" role="img" aria-label="children">&#9734;</span>
+        <h3>A Lost Generation</h3>
+        <p>Childhood malnutrition causes irreversible cognitive and physical damage. Stunted children become adults with lower earnings and productivity — locking entire communities into cycles of poverty for decades.</p>
+      </div>
+
+      <div class="impact-card reveal stagger-4">
+        <span class="impact-card-icon" role="img" aria-label="economy">&#9878;</span>
+        <h3>Economic Implosion</h3>
+        <p>The global cost of hunger and malnutrition is estimated at <span class="highlight-number">$3.5 trillion per year</span> in lost productivity. Prevention is orders of magnitude cheaper than response.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal">
+      <blockquote>
+        The entire plan to address Sahel hunger costs <strong>$1.1–2.2 billion per year</strong> —
+        that is <strong>0.06%</strong> of global military spending. Every <strong>$1</strong> invested in food fortification
+        returns <strong>$30</strong> in social benefits.
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================================
+     WHAT WORKS — SOLUTIONS
+     ================================ -->
+<div class="kente-border"></div>
+
+<section class="solutions" id="solutions">
+  <div class="section-inner">
+    <p class="section-label reveal">Evidence-Based Solutions</p>
+    <h2 class="section-heading reveal stagger-1">
+      We know <em>what works.</em><br>
+      The gap is funding, not knowledge.
+    </h2>
+    <p class="section-body reveal stagger-2">
+      Every intervention below has been tested in the Sahel region itself.
+      These are not imported models — they are proven, scalable, and waiting for resources.
+    </p>
+
+    <div class="solutions-grid">
+      <div class="solution-card solution-card-featured reveal stagger-1">
+        <div class="solution-icon">&#9044;</div>
+        <h3>Cash Transfers</h3>
+        <div class="solution-stat">500,000</div>
+        <p>food-insecure people reached through direct cash transfers during Burkina Faso's lean season. Cash lets families buy what they need most, supports local markets, and is faster to deploy than food aid. Reduces household food insecurity by approximately one-third.</p>
+        <div class="solution-evidence">World Bank — Sahel and Horn of Africa Results Report, 2024</div>
+      </div>
+
+      <div class="solution-card reveal stagger-2">
+        <div class="solution-icon">&#9741;</div>
+        <h3>Digital Agroadvisory</h3>
+        <div class="solution-stat">+25%</div>
+        <p>yield increases for wheat and rice using location-specific digital tools like RiceAdvice in Ethiopia, Nigeria, and Mali. Delivered via SMS for low-connectivity areas.</p>
+        <div class="solution-evidence">Brookings Institution — Digital Solutions in Agriculture, 2025</div>
+      </div>
+
+      <div class="solution-card reveal stagger-3">
+        <div class="solution-icon">&#9728;</div>
+        <h3>Solar Cold Storage</h3>
+        <div class="solution-stat">-40%</div>
+        <p>spoilage reduction for perishable crops, with farmer incomes jumping 50% in Kenya pilot programs. Solar-powered, off-grid capable — ideal for Sahel conditions.</p>
+        <div class="solution-evidence">UNEP / Africa Centre of Excellence for Sustainable Cooling, 2025</div>
+      </div>
+
+      <div class="solution-card reveal stagger-4">
+        <div class="solution-icon">&#9997;</div>
+        <h3>School Feeding</h3>
+        <div class="solution-stat">400M</div>
+        <p>children receive school meals globally each day. Proven to increase enrollment, attendance, and learning outcomes — while directly addressing child malnutrition.</p>
+        <div class="solution-evidence">WFP State of School Feeding Worldwide / School Meals Coalition</div>
+      </div>
+
+      <div class="solution-card solution-card-featured reveal stagger-5">
+        <div class="solution-icon">&#10026;</div>
+        <h3>Food Fortification</h3>
+        <div class="solution-stat">$1 &#8594; $30</div>
+        <p>Ranked the #1 most cost-effective global aid intervention by the Copenhagen Consensus. Fortifying staple flours with iron, folic acid, and zinc addresses "hidden hunger" — micronutrient deficiencies that cause lasting damage even when calorie intake is sufficient. 84% of fortification programs cost less than $1,000 per disability-adjusted life year averted.</p>
+        <div class="solution-evidence">Copenhagen Consensus / GAIN / IFPRI — March 2026 systematic review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================
+     COST OF INACTION
+     ================================ -->
+<section class="inaction" id="inaction">
+  <div class="section-inner section-narrow">
+    <p class="section-label reveal">The Cost of Inaction</p>
+    <h2 class="section-heading reveal stagger-1">
+      What happens if <em>nothing changes</em>
+    </h2>
+
+    <div class="inaction-timeline">
+      <div class="timeline-item reveal stagger-1">
+        <p class="timeline-year">June – August 2026</p>
+        <h3>52.8 million people enter the lean season without adequate support</h3>
+        <p>With only half of required humanitarian funding secured and aid budgets being cut globally, millions will face the most dangerous months of the year with no safety net. WFP has warned that food and nutrition supplies may run out before the lean season begins.</p>
+      </div>
+
+      <div class="timeline-item reveal stagger-2">
+        <p class="timeline-year">The Famine Precedent</p>
+        <h3>Two simultaneous famines have already been declared — for the first time this century</h3>
+        <p>Famine in Gaza and Sudan, with famine-level conditions in Haiti, Mali, South Sudan, and Yemen. Each unaddressed crisis creates a template for the next. The Sahel is on a trajectory that mirrors the early stages of each of these disasters.</p>
+      </div>
+
+      <div class="timeline-item reveal stagger-3">
+        <p class="timeline-year">The Compounding Effect</p>
+        <h3>Every year of inaction makes the next year harder</h3>
+        <p>Malnourished children suffer irreversible stunting. Displaced farmers can't return to degraded land. Conflict deepens as resources shrink. The cost of intervention rises while the window for prevention narrows. The 2019 figure of food-insecure people has already more than doubled — the trajectory is accelerating.</p>
+      </div>
+
+      <div class="timeline-item reveal stagger-4">
+        <p class="timeline-year">The Global Ripple</p>
+        <h3>Instability in the Sahel doesn't stay in the Sahel</h3>
+        <p>West Africa is Europe's nearest neighbor to the south. Mass displacement, regional conflict, and state fragility in the Sahel directly impact global migration patterns, security partnerships, and commodity markets. The cost of late intervention — measured in military deployments, refugee processing, and emergency aid surges — dwarfs the cost of prevention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================
+     CALLS TO ACTION
+     ================================ -->
+<div class="kente-border"></div>
+
+<section class="cta-section" id="act-now">
+  <div class="section-inner">
+    <h2 class="cta-heading reveal">
+      The solutions exist.<br>
+      <em>They need you.</em>
+    </h2>
+    <p class="cta-sub reveal stagger-1">
+      You can help close the gap between what we know works and what gets funded.
+      Whether you give money, give time, or raise your voice — the impact is real and measurable.
+    </p>
+
+    <div class="cta-columns">
+      <div class="cta-block reveal stagger-2">
+        <span class="cta-block-icon" role="img" aria-label="donate">&#10084;</span>
+        <h3>Give Money</h3>
+        <p>Direct your donation to organizations with proven track records in the Sahel. Every dollar is magnified by evidence-based program design.</p>
+        <ul class="cta-links">
+          <li>
+            <a href="https://www.wfp.org/emergencies/sahel-emergency" target="_blank" rel="noopener" class="cta-link cta-link-primary">
+              WFP Sahel Emergency Appeal
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.givewell.org/charities/top-charities" target="_blank" rel="noopener" class="cta-link cta-link-secondary">
+              GiveWell Top Charities
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.actionagainsthunger.org/" target="_blank" rel="noopener" class="cta-link cta-link-secondary">
+              Action Against Hunger
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cta-block reveal stagger-3">
+        <span class="cta-block-icon" role="img" aria-label="volunteer">&#9995;</span>
+        <h3>Give Time</h3>
+        <p>Volunteer, advocate, or use your professional skills to support hunger reduction programs on the ground.</p>
+        <ul class="cta-links">
+          <li>
+            <a href="https://thp.org/" target="_blank" rel="noopener" class="cta-link cta-link-primary">
+              The Hunger Project — Volunteer
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://schoolmealscoalition.org/" target="_blank" rel="noopener" class="cta-link cta-link-secondary">
+              School Meals Coalition
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#" id="copyLetterBtn" class="cta-link cta-link-secondary">
+              <span id="copyBtnText">Copy Letter to Your Representative</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================
+     FOOTER / SOURCES
+     ================================ -->
+<div class="kente-border"></div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-label">Sources &amp; References</p>
+    <ul class="sources-list">
+      <li><a href="https://www.who.int/news/item/28-07-2025-global-hunger-declines-but-rises-in-africa-and-western-asia-un-report" target="_blank" rel="noopener">WHO — Global Hunger Report 2025</a></li>
+      <li><a href="https://www.fao.org/interactive/hunger-map/en/" target="_blank" rel="noopener">FAO — Interactive Hunger Map 2025</a></li>
+      <li><a href="https://www.wfp.org/global-hunger-crisis" target="_blank" rel="noopener">WFP — Global Hunger Crisis Overview</a></li>
+      <li><a href="https://www.wfp.org/emergencies/sahel-emergency" target="_blank" rel="noopener">WFP — Sahel Emergency Operations</a></li>
+      <li><a href="https://www.worldbank.org/en/results/2024/01/04/enhancing-food-and-nutrition-security-in-the-sahel-and-horn-of-afe-africa" target="_blank" rel="noopener">World Bank — Sahel Food &amp; Nutrition Security</a></li>
+      <li><a href="https://www.brookings.edu/articles/digital-solutions-in-agriculture-drive-meaningful-livelihood-improvements-for-african-smallholder-farmers/" target="_blank" rel="noopener">Brookings — Digital Agriculture in Africa</a></li>
+      <li><a href="https://www.gainhealth.org/media/news/ending-hidden-hunger-through-one-worlds-most-cost-effective-interventions" target="_blank" rel="noopener">GAIN / Copenhagen Consensus — Food Fortification</a></li>
+      <li><a href="https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness" target="_blank" rel="noopener">GiveWell — Cost-Effectiveness Analysis</a></li>
+      <li><a href="https://www.fightfoodcrises.net/report/global-report-food-crises-2025/" target="_blank" rel="noopener">Global Report on Food Crises 2025</a></li>
+      <li><a href="https://www.unep.org/news-and-stories/story/can-refrigerated-vans-and-cold-storage-rooms-help-end-epidemic-food-loss" target="_blank" rel="noopener">UNEP — Cold Chain Solutions for Africa</a></li>
+      <li><a href="https://concernusa.org/news/world-hunger-facts/" target="_blank" rel="noopener">Concern Worldwide — World Hunger Facts 2026</a></li>
+      <li><a href="https://www.globalhungerindex.org/" target="_blank" rel="noopener">Global Hunger Index 2025</a></li>
+    </ul>
+
+    <p class="footer-note">
+      This site was built to raise awareness about the West Africa &amp; Sahel hunger crisis using publicly available research.<br>
+      All statistics are sourced from the organizations cited above. Last updated March 2026.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ========================================
+   INTERSECTION OBSERVER — SCROLL REVEALS
+   ======================================== */
+(function() {
+  'use strict';
+
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -60px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+
+        // Animate stat numbers when they become visible
+        const statNum = entry.target.querySelector('.stat-number[data-count]');
+        if (statNum && !statNum.dataset.animated) {
+          animateNumber(statNum);
+          statNum.dataset.animated = 'true';
+        }
+      }
+    });
+  }, observerOptions);
+
+  // Observe all reveal elements
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .crisis-stat').forEach(el => {
+    observer.observe(el);
+  });
+
+  /* ========================================
+     NUMBER COUNTER ANIMATION
+     ======================================== */
+  function animateNumber(el) {
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const duration = 2000;
+    const start = performance.now();
+    const isDecimal = target % 1 !== 0;
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+
+      if (isDecimal) {
+        el.textContent = current.toFixed(1) + suffix;
+      } else {
+        el.textContent = Math.floor(current) + suffix;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = (isDecimal ? target.toFixed(1) : target) + suffix;
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  /* ========================================
+     FLOATING CTA VISIBILITY
+     ======================================== */
+  const floatingCta = document.getElementById('floatingCta');
+  const heroSection = document.querySelector('.hero');
+  const ctaSection = document.getElementById('act-now');
+
+  function updateFloatingCta() {
+    const scrollY = window.scrollY;
+    const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+    const ctaTop = ctaSection.offsetTop - window.innerHeight;
+
+    if (scrollY > heroBottom && scrollY < ctaTop) {
+      floatingCta.classList.add('visible');
+    } else {
+      floatingCta.classList.remove('visible');
+    }
+  }
+
+  window.addEventListener('scroll', updateFloatingCta, { passive: true });
+  updateFloatingCta();
+
+  /* ========================================
+     SMOOTH PARALLAX ON HERO ELEMENTS
+     ======================================== */
+  const heroContent = document.querySelector('.hero-content');
+  const kenteLeft = document.querySelector('.hero-kente-left');
+  const kenteRight = document.querySelector('.hero-kente-right');
+
+  function updateParallax() {
+    const scrollY = window.scrollY;
+    const heroHeight = heroSection.offsetHeight;
+
+    if (scrollY < heroHeight) {
+      const ratio = scrollY / heroHeight;
+      heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+      heroContent.style.opacity = 1 - ratio * 1.2;
+
+      if (kenteLeft) {
+        kenteLeft.style.transform = `translateY(${scrollY * 0.15}px)`;
+      }
+      if (kenteRight) {
+        kenteRight.style.transform = `translateY(${scrollY * 0.1}px)`;
+      }
+    }
+  }
+
+  window.addEventListener('scroll', updateParallax, { passive: true });
+
+  /* ========================================
+     COPY LETTER TO CLIPBOARD
+     ======================================== */
+  const copyBtn = document.getElementById('copyLetterBtn');
+  const copyBtnText = document.getElementById('copyBtnText');
+  const toast = document.getElementById('toast');
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const letter = 'I urge you to support full funding for the WFP Sahel Emergency Appeal. 52.8 million people in West Africa face acute food insecurity during the 2026 lean season. Evidence-based solutions exist — cash transfers, food fortification, digital agroadvisory tools — but they are critically underfunded. Only 8% of required funding was received in early 2025. Please advocate for increased humanitarian and development funding for the Sahel region.';
+
+      navigator.clipboard.writeText(letter).then(function() {
+        copyBtnText.textContent = 'Copied to clipboard!';
+        toast.textContent = 'Letter copied — paste it in a message to your representative';
+        toast.classList.add('show');
+        setTimeout(function() {
+          toast.classList.remove('show');
+          copyBtnText.textContent = 'Copy Letter to Your Representative';
+        }, 3000);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
